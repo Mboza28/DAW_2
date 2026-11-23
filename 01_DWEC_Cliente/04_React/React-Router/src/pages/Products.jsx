@@ -5,7 +5,6 @@ function Products() {
 
 	const [searchParams, setSearchParams] = useSearchParams();
 
-
 	/**
 	  El operador OR lógico (||)
 		Evalúa la expresión de la izquierda y, si el resultado es cualquier valor falsy 
@@ -46,7 +45,7 @@ function Products() {
 	}
 
 	const juegosFiltrados = videojuegos.filter((juego) => {
-		const nuevoTitulo = titulo ? juego.titulo === titulo : true;
+		const nuevoTitulo = titulo.trim() ? juego.nombre.toLowerCase().includes(titulo.toLowerCase().trim()) : true;
 		const nuevoGenero = genero ? juego.genero === genero : true;
 
 		return nuevoTitulo && nuevoGenero
@@ -74,9 +73,9 @@ function Products() {
 				<option value="Aventura">Aventura</option>
 				<option value="Shooter">Shooter</option>
 			</select>
-			<button onSubmit={actualizarFiltros}>Buscar</button>
+			<button onClick={ () => setSearchParams({}) }>Limpiar Filtros</button>
 
-			{	juegosFiltrados > 0 ? (juegosFiltrados.map(juego => (
+			{	juegosFiltrados.length > 0 ? (juegosFiltrados.map(juego => (
 				
 				<div key={juego.id}>
 					<h2>{juego.nombre}</h2>
