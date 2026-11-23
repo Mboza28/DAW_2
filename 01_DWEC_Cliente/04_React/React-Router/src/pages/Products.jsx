@@ -5,8 +5,33 @@ function Products() {
 
 	const [searchParams, setSearchParams] = useSearchParams();
 
-	const genero = searchParams.get("genero") || "";
-	const titulo = searchParams.get("titulo") || "";
+
+	/**
+	  El operador OR lógico (||)
+		Evalúa la expresión de la izquierda y, si el resultado es cualquier valor falsy 
+		(false, 0, -0, "", null, undefined, NaN), devuelve el valor de la derecha.
+
+	  El operador de fusión nula o Nullish Coalescing (??)
+		Evalúa la expresión de la izquierda y, únicamente si el resultado es estrictamente 
+		null o undefined, devuelve el valor de la derecha. Deja pasar intactos otros 
+		valores falsy como 0, false o "".
+
+	  El método .get("clave") solo puede devolver dos tipos de cosas:
+
+	  -  Un string (si el parámetro existe en la URL, aunque esté vacío como ?titulo=,
+	  en cuyo caso devuelve "").
+
+	  -  null (si el parámetro directamente no existe en la URL).
+
+	  Dado que .get() nunca te va a devolver un número 0 ni un booleano false, 
+	  en la práctica ambos fragmentos se comportan exactamente igual en este 
+	  escenario pero es recomendable usar ?? porque expresa exactamente nuestra intencion.
+
+	  Además si extraemos un parametro numérico o booleano con el OR || daria un error
+	  lógico al tratar el 0 como ausente mientras que ?? respetaría la condicion
+	 */
+	const genero = searchParams.get("genero") ?? "";
+	const titulo = searchParams.get("titulo") ?? "";
 
 	function actualizarFiltros(clave, valor){
 		const nuevosParams = new URLSearchParams(searchParams);
