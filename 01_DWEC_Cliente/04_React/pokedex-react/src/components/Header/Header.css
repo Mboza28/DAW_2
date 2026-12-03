@@ -1,0 +1,59 @@
+header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid #303044;
+}
+
+#header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+#header-icon {
+    font-size: 20px;
+}
+
+#pokeball-logo {
+    height: 35px;
+    rotate: 180deg;
+}
+
+#header-highlight {
+    color: #facc15;
+    margin-left: -12px;
+    font-size: 1.4em;
+    text-shadow:
+    -2px -2px 0 #000000,
+     1px -1px 0 #000000,
+    -1px  1px 0 #000000,
+     1px  1px 0 #000000;
+}
+
+#header-descripcion {
+    text-align: right;
+}
+
+#header-label {
+    color: #facc15;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow:
+    -1px -1px 0 #000000,
+     1px -1px 0 #000000,
+    -1px  1px 0 #000000,
+     1px  1px 0 #000000;
+}
+
+#header-description p {
+    color: #9999ad;
+    font-size: 20px;
+    margin: 15px 0;
+}
+
