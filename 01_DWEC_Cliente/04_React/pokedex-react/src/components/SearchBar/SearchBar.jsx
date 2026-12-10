@@ -1,6 +1,6 @@
 import './SearchBar.css'
 
-function SearchBar( { busqueda, setBusqueda, onBuscar, cargando } ) {
+function SearchBar({ busqueda, setBusqueda, onBuscar, cargando }) {
   return (
     <form onSubmit={ onBuscar } id='search-bar'>
         <div id='search-input-container'>

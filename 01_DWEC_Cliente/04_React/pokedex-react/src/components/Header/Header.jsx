@@ -5,7 +5,7 @@ function Header() {
     <header>
         <div id="header-logo">
             <span id='header-icon'>
-                <img src="/pokeball.jpeg" alt="Logo de Pokémon" id='pokeball-logo'/>
+                <img src="/pokeball.png" alt="Logo de Pokémon" id='pokeball-logo'/>
             </span>
             <span>BOLO</span><span id='header-highlight'>DEX</span>
         </div>

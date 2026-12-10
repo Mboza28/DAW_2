@@ -1,0 +1,126 @@
+#pokemon-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 30%;
+    padding: 35px;
+    background: linear-gradient(135deg, #292941, #202033);
+    border: 1px solid #41415a;
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* CABECERA */
+
+#pokemon-card-header {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pokemon-number {
+    color: #facc15;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+#pokemon-label {
+    color: #9999ad;
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+/* IMAGEN */
+
+#pokemon-image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    min-height: 380px;
+}
+
+#pokemon-image {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: 380px;
+    /*object fit hace que la imagen crezca y llene el espacio
+    pero que no se recorte, si tiene que dejar hueco libre alrededor
+    lo deja*/
+    object-fit: contain;
+    transform: none;
+    /*añadimos una sombra siguiendo la silueta visible de la imagen.
+    El primer valor es el desplazamiento horizontal, el segundo
+    el vertical, el tercero el nivel de desenfoque de la sombra y
+    el cuarto el color de la sombra*/
+    filter: drop-shadow(0 15px 15px rgba(19, 19, 19, 0.3));
+    /*la transición de crecimiento en al regla hover debajo de
+    esta. Va a tardar 0.3 segundos en escalarse a 1.05, con una
+    transición suave (ease)*/
+    transition: transform 0.3s ease;
+}
+
+#pokemon-card:hover #pokemon-image {
+    transform: scale(1.05);
+}
+
+/* INFORMACIÓN */
+
+#pokemon-information {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#pokemon-information h2 {
+    margin: 0 0 10px;
+    color: white;
+    font-size: clamp(28px, 4vw, 42px);
+    text-transform: capitalize;
+}
+
+/* TIPOS */
+
+#pokemon-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#type-badge {
+    padding: 7px 15px;
+    border-radius: 20px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* MEDIDAS */
+
+#pokemon-measures {
+    display: flex;
+    gap: 35px;
+    margin: 0;
+}
+
+#pokemon-measures div {
+    display: flex;
+    flex-direction: row;
+    gap: 17px;
+}
+
+#pokemon-measures span {
+    color: #9999ad;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#pokemon-measures strong {
+    color: white;
+    font-size: 18px;
+}

@@ -1,0 +1,263 @@
+.app-container {
+    /*el contenedor puede ocupar como
+    máximo 1100px, y también queremos
+    que ocupe el 90% del ancho disponible.
+    El navegador elegirá el valor más pequeño
+    de los dos*/
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+.search-section {
+    padding: 45px 0 10px;
+    text-align: center;
+}
+
+.search-section h1 {
+    margin: 0;
+    color: white;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 900;
+}
+
+.search-section > p {
+    margin-top: 12px;
+    color: #9999ad;
+    font-size: 15px;
+}
+
+.results-section {
+    min-height: 350px;
+    padding: 20px 0 50px;
+}
+
+/* Estados de carga */
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 300px;
+    color: #facc15;
+}
+
+.loading p {
+    font-size: 14px;
+}
+
+.loading-spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #41415a;
+    border-top-color: #facc15;
+    border-radius: 50%;
+    /*animación desde css. Vamos a usar
+    el keyframe girar declarado abajo, que
+    va a hacer que el spinner tarde 0.8 segundos
+    en dar una vuelta completa, de forma infinita*/
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Errores */
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #39232b;
+    border: 1px solid #783b4b;
+    border-radius: 12px;
+    color: #ffb4c0;
+}
+
+.error-message > span {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    background: #783b4b;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.error-message strong {
+    font-size: 14px;
+}
+
+.error-message p {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+
+/* COLORES DE LOS TIPOS */
+
+/* El fondo general de la tarjeta */
+
+.pokemon-card.tipo-electric {
+    background: linear-gradient(135deg, #f0eb65, #292941);
+}
+
+.pokemon-card.tipo-fire {
+    background: linear-gradient(135deg, #ea4f20, #292941);
+}
+
+.pokemon-card.tipo-water {
+    background: linear-gradient(135deg, #2977e4, #292941);
+}
+
+.pokemon-card.tipo-grass {
+    background: linear-gradient(135deg, #1ef373, #292941);
+}
+
+.pokemon-card.tipo-ice {
+    background: linear-gradient(135deg, #56d2ed, #292941);
+}
+
+.pokemon-card.tipo-fighting {
+    background: linear-gradient(135deg, #d99836, #292941);
+}
+
+.pokemon-card.tipo-poison {
+    background: linear-gradient(135deg, #9d3fdb, #292941);
+}
+
+.pokemon-card.tipo-ground {
+    background: linear-gradient(135deg, #794905, #292941);
+}
+
+.pokemon-card.tipo-flying {
+    background: linear-gradient(135deg, #a9a8df, #292941);
+}
+
+.pokemon-card.tipo-psychic {
+    background: linear-gradient(135deg, #d34a88, #292941);
+}
+
+.pokemon-card.tipo-bug {
+    background: linear-gradient(135deg, #c1f042, #292941);
+}
+
+.pokemon-card.tipo-rock {
+    background: linear-gradient(135deg, #817e75, #292941);
+}
+
+.pokemon-card.tipo-ghost {
+    background: linear-gradient(135deg, #483973, #292941);
+}
+
+.pokemon-card.tipo-dragon {
+    background: linear-gradient(135deg, #130667, #292941);
+}
+
+.pokemon-card.tipo-dark {
+    background: linear-gradient(135deg, #262425, #292941);
+}
+
+.pokemon-card.tipo-steel {
+    background: linear-gradient(135deg, #6c7896, #292941);
+}
+
+.pokemon-card.tipo-fairy {
+    background: linear-gradient(135deg, #98095b, #292941);
+}
+
+.pokemon-card.tipo-normal {
+    background: linear-gradient(135deg, #484540, #292941);
+}
+
+
+/* Color de las etiquetas de los tipos */
+
+.type-badge.tipo-electric {
+    background-color: #a88b18;
+}
+
+.type-badge.tipo-fire {
+    background-color: #b84d30;
+}
+
+.type-badge.tipo-water {
+    background-color: #3979bd;
+}
+
+.type-badge.tipo-grass {
+    background-color: #44945a;
+}
+
+.type-badge.tipo-ice {
+    background-color: #4c9eaa;
+}
+
+.type-badge.tipo-fighting {
+    background-color: #a34438;
+}
+
+.type-badge.tipo-poison {
+    background-color: #8950a8;
+}
+
+.type-badge.tipo-ground {
+    background-color: #a17a45;
+}
+
+.type-badge.tipo-flying {
+    background-color: #7775bd;
+}
+
+.type-badge.tipo-psychic {
+    background-color: #bd527d;
+}
+
+.type-badge.tipo-bug {
+    background-color: #829b36;
+}
+
+.type-badge.tipo-rock {
+    background-color: #92804b;
+}
+
+.type-badge.tipo-ghost {
+    background-color: #65558e;
+}
+
+.type-badge.tipo-dragon {
+    background-color: #6252bd;
+}
+
+.type-badge.tipo-dark {
+    background-color: #51454a;
+}
+
+.type-badge.tipo-steel {
+    background-color: #777e91;
+}
+
+.type-badge.tipo-fairy {
+    background-color: #bd819e;
+}
+
+.type-badge.tipo-normal {
+    background-color: #85817b;
+}
+
+/* Pie de página */
+
+.app-footer {
+    padding: 25px 0;
+    border-top: 1px solid #303044;
+    color: #77778e;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
