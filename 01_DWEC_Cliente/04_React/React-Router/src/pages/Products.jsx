@@ -1,7 +1,9 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import videojuegos from '../data/videojuegos';
 
 function Products() {
+
+	const navigate = useNavigate();
 
 	const [searchParams, setSearchParams] = useSearchParams();
 
@@ -29,6 +31,7 @@ function Products() {
 	  Además si extraemos un parametro numérico o booleano con el OR || daria un error
 	  lógico al tratar el 0 como ausente mientras que ?? respetaría la condicion
 	 */
+
 	const genero = searchParams.get("genero") ?? "";
 	const titulo = searchParams.get("titulo") ?? "";
 
@@ -50,6 +53,18 @@ function Products() {
 
 		return nuevoTitulo && nuevoGenero
 	})
+
+	function verDetalles(juego){
+
+		navigate(`/products/${juego.id}`, {
+			state: {
+				nombre: juego.nombre,
+				precio: juego.precio,
+				origen: "Catálogo de videojuegos",
+				mensaje: "Gracias por comprar en nuestra tienda"
+			}
+		})
+	}
 
 	return (
 		<>
@@ -81,9 +96,9 @@ function Products() {
 					<h2>{juego.nombre}</h2>
 					<p>Precio: {juego.precio}</p>
 
-					<Link to={`/products/${juego.id}`}>
+					<button onClick={() => verDetalles(juego)}>
 						Ver detalles
-					</Link>
+					</button>
 				</div>
 				))	
 			) : (
