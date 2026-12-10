@@ -65,7 +65,22 @@ function App() {
     //cargamos a Pikachu automáticamente al abrir la aplicación
     useEffect(() => {
 
-        buscarPokemon("pikachu");
+        let cancelado = false; // Buena práctica por si el componente se desmonta rápido
+
+        const cargarInicial = async () => {
+        try {
+            const datos = await obtenerPokemon("pikachu");
+            if (!cancelado) setPokemon(datos); // setState ocurre DESPUÉS del await (asíncrono)
+        } catch (err) {
+            if (!cancelado) setError(err.message);
+        } finally {
+            if (!cancelado) setCargando(false);
+        }
+    };
+
+    cargarInicial();
+
+    return () => { cancelado = true; };
 
     }, [buscarPokemon]);
 
